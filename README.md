@@ -4,6 +4,9 @@ Creates a grid of particles around the player at world coordiantes divisible by 
 
 <img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/97be9546-e255-4fa2-a928-e72e9151e4fc" />
 
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/430a3e62-279c-45c6-b30b-68ab2da83759" />
+
+
 ## How to use
 
 Once the datapack is installed, run the command `/trigger Grid` to toggle the grid. It is only visible to the players who have triggered the command.
