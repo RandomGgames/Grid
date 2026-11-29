@@ -5,6 +5,7 @@ execute as @a if score @s Grid.reset_settings matches 1.. run function grid:rese
 # Main
 scoreboard players enable @a Grid
 execute as @a if score @s Grid matches 2.. run scoreboard players set @s Grid 0
+execute as @a if score @s Grid matches ..-1 run scoreboard players set @s Grid 0
 
 # Grid spacing
 execute as @a unless score @s Grid.x_spacing matches -2147483648.. run scoreboard players set @s Grid.x_spacing 10
