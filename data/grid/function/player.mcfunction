@@ -15,6 +15,10 @@ scoreboard players operation @s Grid.point_x = @s Grid.x_offset
 scoreboard players operation @s Grid.point_x *= *2 Grid
 
 scoreboard players operation @s Grid.calc_x -= @s Grid.point_x
+
+# Shift by half the grid spacing to find the nearest point
+scoreboard players operation @s Grid.calc_x += @s Grid.x_spacing
+
 scoreboard players operation @s Grid.rem = @s Grid.calc_x
 scoreboard players operation @s Grid.rem %= @s Grid.spacing2
 scoreboard players operation @s Grid.calc_x /= @s Grid.spacing2
@@ -34,6 +38,10 @@ scoreboard players operation @s Grid.point_z = @s Grid.z_offset
 scoreboard players operation @s Grid.point_z *= *2 Grid
 
 scoreboard players operation @s Grid.calc_z -= @s Grid.point_z
+
+# Shift by half the grid spacing to find the nearest point
+scoreboard players operation @s Grid.calc_z += @s Grid.z_spacing
+
 scoreboard players operation @s Grid.rem = @s Grid.calc_z
 scoreboard players operation @s Grid.rem %= @s Grid.spacing2
 scoreboard players operation @s Grid.calc_z /= @s Grid.spacing2
