@@ -17,5 +17,5 @@ scoreboard players reset @s Grid.surface_y
 # Store initial search height
 execute store result storage grid:point y int 1 run scoreboard players get @s Grid.search_y
 
-# Check starting position and begin searching only if unobstructed
-function grid:check_search_start with storage grid:point
+# Begin searching independently at this grid intersection
+function grid:search_surface with storage grid:point

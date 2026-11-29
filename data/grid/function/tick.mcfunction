@@ -29,9 +29,9 @@ execute as @a[scores={Grid.x_count=..0}] run scoreboard players set @s Grid.x_co
 execute as @a[scores={Grid.z_count=..0}] run scoreboard players set @s Grid.z_count 0
 
 # Surface detection
-execute as @a unless score @s Grid.z_above_player_to_search_surface_below matches -2147483648.. run scoreboard players set @s Grid.z_above_player_to_search_surface_below 4
+execute as @a unless score @s Grid.z_above_player_to_search_surface_below matches -2147483648.. run scoreboard players set @s Grid.z_above_player_to_search_surface_below 2
 scoreboard players enable @a Grid.z_above_player_to_search_surface_below
-execute as @a unless score @s Grid.z_below_player_to_search_surface matches -2147483648.. run scoreboard players set @s Grid.z_below_player_to_search_surface 64
+execute as @a unless score @s Grid.z_below_player_to_search_surface matches -2147483648.. run scoreboard players set @s Grid.z_below_player_to_search_surface 16
 scoreboard players enable @a Grid.z_below_player_to_search_surface
 
 # Generate grid for active players
