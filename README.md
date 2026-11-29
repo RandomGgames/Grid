@@ -15,7 +15,7 @@ Once the data pack is installed, run the command `/trigger Grid` to toggle the g
 
 Alternatively, you can run `trigger Grid set 0` or `trigger Grid set 1`. Running `/trigger Grid` simply adds 1 to this score, and any time the pack detects a value of 2 or higher, it reverts back to 0.
 
-## How to customize:
+## How to customize
 
 Size:
 
