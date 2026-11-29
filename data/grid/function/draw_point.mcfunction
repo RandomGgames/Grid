@@ -1,1 +1,1 @@
-$execute positioned $(x) ~ $(z) run particle dust{color:[1.000,1.000,0.000],scale:1} ~ ~1 ~ 0 .5 0 0 5 force @s
+$execute positioned $(x) $(y) $(z) run particle dust{color:[0.0,1.0,0.0],scale:1} ~ ~1.05 ~ 0.1 0 .1 0 2 normal @s

@@ -12,6 +12,7 @@ scoreboard players reset @s Grid.z_count
 
 # Surface detection
 scoreboard players reset @s Grid.z_above_player_to_search_surface_below
+scoreboard players reset @s Grid.z_below_player_to_search_surface
 
 # Reset configuration
 scoreboard players set @s Grid.reset_settings 0
