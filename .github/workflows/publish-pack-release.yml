@@ -34,10 +34,17 @@ jobs:
         id: version
         env:
           INPUT_TAG: ${{ inputs.tag }}
+          INPUT_VERSIONS: ${{ inputs.versions }}
         run: |
           tag="$INPUT_TAG"
           if [[ ! "$tag" =~ ^v?[A-Za-z0-9][A-Za-z0-9._-]*$ ]]; then
             echo "Error: tag must contain only letters, numbers, dots, underscores, or hyphens."
+            exit 1
+          fi
+          versions="${INPUT_VERSIONS#"${INPUT_VERSIONS%%[![:space:]]*}"}"
+          versions="${versions%"${versions##*[![:space:]]}"}"
+          if [[ -z "$versions" ]]; then
+            echo "Error: versions must contain at least one Minecraft version."
             exit 1
           fi
           if [[ "$tag" != v* ]]; then
@@ -46,6 +53,7 @@ jobs:
           version="${tag#v}"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "game_versions=$versions" >> "$GITHUB_OUTPUT"
 
       - name: Package selected pack type
         id: package
@@ -78,10 +86,10 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           github-files: ${{ steps.package.outputs.file }}
           github-fail-mode: fail
-          name: ${{ github.event.repository.name }} v${{ steps.version.outputs.version }} for Minecraft ${{ inputs.versions }}
+          name: ${{ github.event.repository.name }} v${{ steps.version.outputs.version }} for Minecraft ${{ steps.version.outputs.game_versions }}
           version: ${{ steps.version.outputs.version }}
           version-type: release
-          game-versions: ${{ inputs.versions }}
+          game-versions: ${{ steps.version.outputs.game_versions }}
 
       - name: Read generated GitHub release notes
         id: release_notes
@@ -113,10 +121,10 @@ jobs:
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           modrinth-files: ${{ steps.package.outputs.file }}
           modrinth-fail-mode: fail
-          name: ${{ github.event.repository.name }} v${{ steps.version.outputs.version }} for Minecraft ${{ inputs.versions }}
+          name: ${{ github.event.repository.name }} v${{ steps.version.outputs.version }} for Minecraft ${{ steps.version.outputs.game_versions }}
           version: ${{ steps.version.outputs.version }}
           version-type: release
           modrinth-changelog: ${{ steps.release_notes.outputs.body }}
           loaders: ${{ inputs.pack_type == 'datapack' && 'datapack' || 'minecraft' }}
-          game-versions: ${{ inputs.versions }}
+          modrinth-game-versions: ${{ steps.version.outputs.game_versions }}
           modrinth-game-version-filter: none
